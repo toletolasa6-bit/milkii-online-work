@@ -1,0 +1,168 @@
+/* Admin App Layout Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  background: #f5f7fa;
+  color: #333;
+}
+
+.app-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-size: 18px;
+  color: #666;
+}
+
+.admin-layout {
+  display: flex;
+  height: 100vh;
+  background: #f5f7fa;
+}
+
+.admin-main {
+  flex: 1;
+  overflow-y: auto;
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+}
+
+/* Adjust for collapsed sidebar */
+.sidebar.collapsed ~ .admin-main {
+  margin-left: 80px;
+}
+
+/* Scrollbar Styling */
+.admin-main::-webkit-scrollbar {
+  width: 10px;
+}
+
+.admin-main::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.admin-main::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+.admin-main::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+
+  .admin-main {
+    margin-left: 80px;
+    height: calc(100vh - 80px);
+  }
+
+  .sidebar {
+    width: 80px;
+  }
+
+  .sidebar-nav {
+    padding: 10px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-main {
+    margin-left: 0;
+    height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  .sidebar {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 80px;
+    flex-direction: row;
+    z-index: 1000;
+  }
+
+  .sidebar-header {
+    display: none;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex: 1;
+    padding: 0 10px;
+    overflow-x: auto;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+
+  .nav-item {
+    justify-content: center;
+    flex-direction: column;
+    min-width: 70px;
+  }
+}
+
+/* Global Button Styles */
+button {
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Global Form Styles */
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Animation Utilities */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .sidebar,
+  .admin-main > div:first-child,
+  button {
+    display: none !important;
+  }
+
+  .admin-main {
+    margin-left: 0;
+    height: auto;
+  }
+}
